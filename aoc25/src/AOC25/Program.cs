@@ -1,5 +1,4 @@
 ﻿using System.Globalization;
-using System.Reflection;
 using AOC25.Problems;
 
 var basePath = Environment.GetEnvironmentVariable("AOC25_BASE_PATH");
@@ -12,6 +11,7 @@ var problems = new List<Daily>
     new Day05(Path.Join(basePath, "day05.txt")),
     new Day06(Path.Join(basePath, "day06.txt")),
     new Day07(Path.Join(basePath, "day07.txt")),
+    new Day08(Path.Join(basePath, "day08.txt")),
 };
 
 Console.WriteLine($"Advent of code 2025");
