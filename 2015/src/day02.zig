@@ -71,8 +71,7 @@ pub fn firstSolution(self: *anyopaque, allocator: std.mem.Allocator) ![]u8 {
     defer allocator.free(relativePath);
 
     // open the input file
-    var threadedIo = std.Io.Threaded.init(allocator, .{});
-    const io = threadedIo.io();
+    const io = p.io;
     const path = try cwd.realPathFileAlloc(p.io, relativePath, allocator);
     const file = try std.Io.Dir.openFileAbsolute(io, path, .{});
     defer file.close(io);
@@ -129,8 +128,7 @@ pub fn secondSolution(self: *anyopaque, allocator: std.mem.Allocator) ![]u8 {
     defer allocator.free(relativePath);
 
     // open the input file
-    var threadedIo = std.Io.Threaded.init(allocator, .{});
-    const io = threadedIo.io();
+    const io = p.io;
     const path = try cwd.realPathFileAlloc(p.io, relativePath, allocator);
     const file = try std.Io.Dir.openFileAbsolute(io, path, .{});
     defer file.close(io);

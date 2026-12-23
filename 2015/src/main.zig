@@ -8,9 +8,11 @@ pub fn main(init: std.process.Init) !void {
     const allocator = std.heap.page_allocator;
     var day02 = _2015.Day02 {.io = init.io};
     var day03 = _2015.Day03 {.io = init.io};
+    var day04 = _2015.Day04 {.io = init.io};
     var problems: [25]?Problem = @splat(null);
     problems[1] = day02.interface();
     problems[2] = day03.interface();
+    problems[3] = day04.interface();
     const delimiter: [100]u8 = @splat('-');
 
     for (problems, 0..) |problem, i| {
